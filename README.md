@@ -73,7 +73,7 @@ es el siguiente paso del proyecto.
 
 - Todo ocurre en tu ordenador: no hay telemetría ni subida de audio.
 - `ref/` contiene tu voz; no lo compartas ni lo subas.
-- El historial y la voz se pueden borrar en cualquier momento.
+- Puedes borrar `ref/` y `out/` a mano en cualquier momento: la app no los sube a ningún sitio.
 
 ## Licencia
 
