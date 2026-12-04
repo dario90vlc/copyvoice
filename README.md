@@ -41,11 +41,11 @@ Solo se descarga una vez.
 
 ### Lanzadores .exe
 
-La release adjunta `CopyVoice.exe`, `Instalar CopyVoice.exe` y `Desinstalar.exe`.
+La release adjunta `CopyVoice.exe`, `InstalarCopyVoice.exe` y `Desinstalar.exe`.
 Después de ejecutar `setup.ps1`, copia los tres en esta carpeta:
 
 - `CopyVoice.exe` abre la app en su ventana y la deja en la bandeja del sistema.
-- `Instalar CopyVoice.exe` copia la app y el motor (~10 GB) a
+- `InstalarCopyVoice.exe` copia la app y el motor (~10 GB) a
   `%LOCALAPPDATA%\Programs\CopyVoice`, crea los accesos directos y registra el
   desinstalador.
 - No están firmados: Windows puede mostrar un aviso de SmartScreen.

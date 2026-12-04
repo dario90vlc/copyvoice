@@ -53,7 +53,7 @@ namespace CopyVoiceInstalador
         {
             "ming", "out", "shots", ".dev_libs", "ref", "__pycache__", "launcher", ".gitignore",
             "tools", ".git", "medir.py", "motor_qwen.py", "voz.py",
-            "setup.ps1", "CopyVoice.cmd", "Instalar CopyVoice.exe", "InstalarDebug.exe", "README.md",
+            "setup.ps1", "CopyVoice.cmd", "InstalarCopyVoice.exe", "InstalarDebug.exe", "README.md",
         };
 
         private static readonly string[] ExcluirCualquiera =
