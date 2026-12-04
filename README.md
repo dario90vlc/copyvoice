@@ -5,9 +5,6 @@
 CopyVoice graba una referencia de tu voz, aprende su timbre y su entonación y lee
 cualquier texto con ella. Sin cuentas, sin nube y sin enviar tu voz a ningún servidor.
 
-![Bienvenida](docs/bienvenida.png)
-![Grabación](docs/grabacion.png)
-![Estudio](docs/estudio.png)
 
 ## Qué incluye
 
