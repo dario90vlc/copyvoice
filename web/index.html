@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2ebe0">
+<title>COPYVOICE · tu voz, en tus palabras</title>
+<link rel="stylesheet" href="/web/estilo.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-flecha-atras" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+</svg>
+
+<header class="barra">
+  <button class="marca" id="marca" type="button" aria-label="COPYVOICE">
+    <span class="marca__punto"></span>
+    <span class="marca__texto">COPYVOICE</span>
+  </button>
+  <div class="barra__lado">
+    <button class="boton-ajustes" id="btn-avanzado" type="button" aria-haspopup="dialog" hidden>
+      <svg class="icono"><use href="#i-ajustes"/></svg>
+      <span>Avanzado</span>
+    </button>
+    <div class="conexion" role="status" aria-live="polite">
+      <span class="punto" id="punto"></span>
+      <span class="conexion__texto" id="estado-texto">Encendiendo</span>
+    </div>
+  </div>
+</header>
+
+<main id="vista">
+
+  <section class="pantalla pantalla--cargando" data-pantalla="cargando">
+    <div class="cargando__caja">
+      <p class="kicker">Estudio de voz local</p>
+      <h1 class="display">Un momento.<br><em>Estamos afinando.</em></h1>
+      <div class="cargando__linea">
+        <span class="latido" aria-hidden="true"></span>
+        <span id="carga-texto">Encendiendo el estudio</span>
+      </div>
+      <div class="onda-carga" aria-hidden="true"><canvas id="onda-carga"></canvas></div>
+      <p class="nota" id="carga-nota">La primera vez tarda un poco: el modelo se carga en tu gráfica. No cierres esta ventana.</p>
+      <button class="boton boton--fantasma" id="btn-reintentar" type="button" hidden>Reintentar</button>
+    </div>
+  </section>
+
+  <section class="pantalla pantalla--bienvenida" data-pantalla="bienvenida" hidden>
+    <div class="bienvenida__texto">
+      <p class="kicker">Tu voz · solo tuya</p>
+      <h1 class="display">Tu voz,<br><em>en tus palabras.</em></h1>
+      <p class="entrada">Vamos a escucharte durante veinte segundos. Después podrás escribir cualquier cosa y oírla con tu propia voz.</p>
+      <ol class="pasos">
+        <li><span>01</span><strong>Grabamos tu voz</strong><small>Un texto breve, en tu tono de siempre.</small></li>
+        <li><span>02</span><strong>La escuchamos</strong><small>Tu timbre y tu acento, en este ordenador.</small></li>
+        <li><span>03</span><strong>Hablas tú</strong><small>Escribes y lo dice tu voz.</small></li>
+      </ol>
+      <button class="boton boton--principal" id="btn-empezar" type="button">
+        Empezar <svg class="icono"><use href="#i-flecha"/></svg>
+      </button>
+      <p class="nota">Sin cuentas. Sin nube. Nada sale de este ordenador.</p>
+    </div>
+    <div class="bienvenida__figura" aria-hidden="true">
+      <div class="anillos">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="figura__pista">escucha</div>
+    </div>
+  </section>
+
+  <section class="pantalla pantalla--grabar" data-pantalla="grabar" hidden>
+    <div class="columna">
+      <button class="volver" id="btn-volver" type="button">
+        <svg class="icono"><use href="#i-flecha-atras"/></svg> Volver
+      </button>
+      <p class="kicker" id="paso-etiqueta">Paso 1 · Graba tu voz</p>
+      <h1 class="display display--medio">Lee esto <em>como si me lo contaras.</em></h1>
+      <blockquote class="guion">
+        <span class="guion__comilla" aria-hidden="true">«</span>
+        <p id="texto-guion"></p>
+      </blockquote>
+      <p class="nota nota--centrada">Busca un sitio tranquilo. Lee hasta el final, sin prisa. Si te equivocas, repite la toma.</p>
+
+      <div class="grabadora" id="grabadora">
+        <div class="grabadora__onda"><canvas id="onda-grabacion"></canvas></div>
+        <div class="grabadora__mando">
+          <button class="boton-grabar" id="btn-grabar" type="button" aria-label="Empezar a grabar">
+            <svg class="icono icono--grabar"><use href="#i-mic"/></svg>
+            <span class="boton-grabar__parar" aria-hidden="true"></span>
+          </button>
+          <div class="grabadora__reloj">
+            <span id="tiempo">00:00</span>
+            <span class="grabadora__limite">/ 00:45</span>
+          </div>
+        </div>
+        <p class="grabadora__pista" id="pista-grabacion">Pulsa el micrófono y habla con naturalidad.</p>
+      </div>
+
+      <div class="toma" id="toma" hidden>
+        <div class="toma__cab">
+          <p class="kicker">Tu toma</p>
+          <span class="toma__tiempo" id="toma-tiempo"></span>
+        </div>
+        <div class="reproductor" data-reproductor="toma"></div>
+        <div class="acciones">
+          <button class="boton boton--fantasma" id="btn-repetir" type="button">Repetir</button>
+          <button class="boton boton--principal" id="btn-usar" type="button">
+            Usar esta toma <svg class="icono"><use href="#i-flecha"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="error-linea" id="error-grabacion" role="alert" hidden></p>
+    </div>
+  </section>
+
+  <section class="pantalla pantalla--creando" data-pantalla="creando" hidden>
+    <div class="columna columna--estrecha">
+      <p class="kicker">Paso 2 · Escuchando tu voz</p>
+      <h1 class="display display--medio">Estamos<br><em>escuchándote.</em></h1>
+      <div class="progreso" aria-hidden="true"><span id="progreso-barra"></span></div>
+      <div class="progreso__texto">
+        <span id="progreso-texto">Guardando tu toma</span>
+        <span class="progreso__reloj" id="progreso-reloj">0 s</span>
+      </div>
+      <ul class="fases" id="fases">
+        <li data-fase="0" class="activa">Guardando tu toma</li>
+        <li data-fase="1">Aprendiendo tu timbre</li>
+        <li data-fase="2">Preparando la primera prueba</li>
+      </ul>
+      <p class="nota">Suele tardar entre veinte y sesenta segundos. No cierres la ventana.</p>
+      <div class="error-caja" id="error-creando" hidden>
+        <p id="error-creando-texto" role="alert"></p>
+        <button class="boton boton--fantasma" id="btn-reintentar-prueba" type="button">Reintentar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pantalla pantalla--prueba" data-pantalla="prueba" hidden>
+    <div class="columna">
+      <p class="kicker">Tu voz ya está aquí</p>
+      <h1 class="display">Así <em>suenas.</em></h1>
+      <blockquote class="guion guion--prueba">
+        <span class="guion__comilla" aria-hidden="true">«</span>
+        <p id="texto-prueba"></p>
+      </blockquote>
+      <div class="reproductor reproductor--grande" data-reproductor="prueba"></div>
+      <div class="acciones">
+        <button class="boton boton--principal" id="btn-suena-bien" type="button">
+          Suena como yo <svg class="icono"><use href="#i-flecha"/></svg>
+        </button>
+        <button class="boton boton--fantasma" id="btn-otra-vez" type="button">Grabar otra vez</button>
+      </div>
+      <p class="nota" id="meta-prueba"></p>
+    </div>
+  </section>
+
+  <section class="pantalla pantalla--estudio" data-pantalla="estudio" hidden>
+    <div class="estudio">
+      <div class="estudio__principal">
+        <p class="kicker">Tu estudio</p>
+        <h1 class="display display--medio">Escribe.<br><em>Yo lo digo.</em></h1>
+
+        <label class="etiqueta" for="texto">Lo que quieres decir</label>
+        <textarea id="texto" maxlength="8000" placeholder="Escribe aquí. Por ejemplo: «Hola, mamá. Llego a las nueve y media, no me esperes para cenar»."></textarea>
+        <div class="compositor__pie">
+          <span class="contador" id="contador">0 / 8000</span>
+          <button class="boton boton--principal boton--hablar" id="btn-hablar" type="button">
+            <span class="boton--hablar__texto">Hablar</span>
+            <svg class="icono"><use href="#i-flecha"/></svg>
+          </button>
+        </div>
+        <p class="nota" id="pista-estudio">Ctrl + Enter para hablar. Los números, horas y precios se leen solos.</p>
+
+        <div class="resultado" id="resultado" hidden>
+          <div class="resultado__cab">
+            <p class="kicker">Tu toma</p>
+            <span class="resultado__meta" id="resultado-meta"></span>
+          </div>
+          <div class="reproductor" data-reproductor="resultado"></div>
+          <div class="resultado__pie">
+            <a class="enlace" id="descargar" href="#" download>Descargar WAV</a>
+            <span class="leido" id="leido" hidden></span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="estudio__lado">
+        <section class="bloque">
+          <p class="kicker">Tu voz</p>
+          <div class="voz-ficha">
+            <div>
+              <div class="voz-ficha__nombre" id="nombre-voz">mi_voz</div>
+              <div class="voz-ficha__nota" id="voz-nota">lista en este ordenador</div>
+            </div>
+            <button class="boton-icono" id="btn-muestra" type="button" aria-label="Escuchar mi voz de referencia">
+              <svg class="icono"><use href="#i-play"/></svg>
+            </button>
+          </div>
+          <button class="enlace" id="btn-regrabar" type="button">Volver a grabar mi voz</button>
+        </section>
+
+        <section class="bloque">
+          <p class="kicker">Últimas tomas</p>
+          <ul class="historial" id="historial">
+            <li class="vacio">Aquí aparecerán tus tomas.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<div class="capa" id="capa-avanzado" hidden>
+  <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="titulo-avanzado">
+    <header class="hoja__cab">
+      <p class="kicker">Ajustes de la voz</p>
+      <button class="boton-icono" id="cerrar-avanzado" type="button" aria-label="Cerrar ajustes">
+        <svg class="icono"><use href="#i-cerrar"/></svg>
+      </button>
+    </header>
+    <h2 class="hoja__titulo" id="titulo-avanzado">Avanzado</h2>
+    <p class="hoja__intro">Casi nunca hace falta tocarlo. Está aquí por si quieres cambiar el carácter de una toma.</p>
+
+    <div class="campo">
+      <p class="etiqueta">Tono</p>
+      <div class="tonos" id="tonos">
+        <button class="tono activo" type="button" data-tono="">Neutro<small>tal cual</small></button>
+        <button class="tono" type="button" data-tono="entusiasta">Entusiasta<small>8% más rápido</small></button>
+        <button class="tono" type="button" data-tono="calma">Calma<small>8% más lento</small></button>
+        <button class="tono" type="button" data-tono="serio">Serio<small>3% más lento</small></button>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label class="etiqueta" for="lang">Idioma</label>
+      <select id="lang">
+        <option value="es" selected>Español</option>
+        <option value="en">Inglés</option>
+        <option value="fr">Francés</option>
+        <option value="de">Alemán</option>
+        <option value="ja">Japonés</option>
+        <option value="ko">Coreano</option>
+        <option value="zh">Chino</option>
+      </select>
+    </div>
+
+    <div class="campo" id="campo-estilo" hidden>
+      <label class="etiqueta" for="estilo">Estilo (otra toma tuya actuando)</label>
+      <select id="estilo"><option value="">neutro</option></select>
+    </div>
+
+    <hr class="hoja__linea">
+    <p class="nota" id="motor-info">Motor local</p>
+    <button class="boton boton--fantasma boton--ancho" id="btn-regrabar-2" type="button">Volver a grabar mi voz</button>
+  </div>
+</div>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="/web/app.js"></script>
+</body>
+</html>

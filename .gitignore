@@ -1,0 +1,15 @@
+# Modelos y entornos (se crean con setup.ps1)
+qwen/
+models/
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+
+# Datos personales
+ref/
+out/
+shots/
+
+# Registros y temporales
+*.log
