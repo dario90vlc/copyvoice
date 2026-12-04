@@ -39,6 +39,19 @@ powershell -ExecutionPolicy Bypass -File setup.ps1
 `Qwen/Qwen3-TTS-12Hz-1.7B-Base` (~4,3 GB) en `qwen\Qwen3-TTS-12Hz-1.7B-Base`.
 Solo se descarga una vez.
 
+### Lanzadores .exe
+
+La release adjunta `CopyVoice.exe`, `Instalar CopyVoice.exe` y `Desinstalar.exe`.
+Después de ejecutar `setup.ps1`, copia los tres en esta carpeta:
+
+- `CopyVoice.exe` abre la app en su ventana y la deja en la bandeja del sistema.
+- `Instalar CopyVoice.exe` copia la app y el motor (~10 GB) a
+  `%LOCALAPPDATA%\Programs\CopyVoice`, crea los accesos directos y registra el
+  desinstalador.
+- No están firmados: Windows puede mostrar un aviso de SmartScreen.
+
+Los fuentes están en `launcher/`; `launcher\build.ps1` los recompila.
+
 Después:
 
 ```bat

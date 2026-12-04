@@ -13,3 +13,6 @@ shots/
 
 # Registros y temporales
 *.log
+
+# Binarios compilados: van adjuntos a la release, no al repo
+/*.exe
